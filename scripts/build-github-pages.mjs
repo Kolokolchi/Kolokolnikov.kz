@@ -96,7 +96,7 @@ const seo = await generateSeo({ publicDir: source, outDir: output, siteUrl, proj
 
 // Every exported page, generated ones included, gets the Content-Security-Policy (scripts/csp.mjs).
 // The showcase opens the live project sites in a frame, so their origins come from the project list.
-const frameOrigins = [...new Set(staticProjects.filter(project => project.url).map(project => new URL(project.url).origin))].sort();
+const frameOrigins = [...new Set(staticProjects.filter(project => project.url && project.embed !== false).map(project => new URL(project.url).origin))].sort();
 const policy = contentSecurityPolicy({ frameOrigins });
 const outputFiles = await filesIn(output);
 const htmlFiles = outputFiles.filter(filename => filename.endsWith('.html'));

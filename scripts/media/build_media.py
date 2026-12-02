@@ -321,11 +321,39 @@ EXTRA_JOBS += [
     dict(id="eng-v06-pour-cycle", src=V06 + r"\func_pour_cycle.png", w=1650),
     dict(id="eng-v06-blister-cycle", src=V06 + r"\func_blister_cycle.png", w=1430),
     dict(id="eng-v06-fusion", src=V06 + r"\fusion_pour_v06.png"),
-    # SpaceRoom: Alucobond wall panels, Fusion sheet metal unfolded and nested for CNC routing.
-    dict(id="eng-spaceroom-sheets", src=AG + r"\SpaceRoom\Fusion\preview\listy_obzor.png", w=2000),
     # Brands: RMX Solutions mark (own concept «Точный стык»), Lynk & Co 900 exhibition stand in Almaty.
     dict(id="b-rmx", src=CAPTURES + r"\rmx\brand-preview@2x.png", crop=(0.5, 0.265, 0.96, 0.65)),  # Maxat Site\dist\brand\brand-preview.svg at 2x
     dict(id="b-lynkco", src=AG + r"\Maxat image\output\lynkco-almaty-real-photos\B_KOKTOBE_SNOW\preview\collage.png", w=2000, crop=(0.015, 0.09, 0.985, 0.95)),
+]
+
+# New works, 2 December 2026 (CONTENT-SOURCES.md, «Новые работы (2 декабря 2026)»).
+SAF_CLEAN = AG + r"\SAF_Blender\Build\AlFarabi_20261125\clean\report"
+SAF_GAME = r"D:\UE 5\SAF_Avenue_Game\Tools\Textures2026\shots"
+VITALITY = r"D:\ANKOR DESIGN\Vitality"
+EXTRA_JOBS += [
+    # Wayfinding steles for RPK: six variants, CadQuery assemblies; rendered by artifacts/captures/rpk-stelas/render.py (Blender Cycles).
+    dict(id="eng-stelas", src=CAPTURES + r"\rpk-stelas\stelas-line.png"),
+    dict(id="eng-stela-exploded", src=CAPTURES + r"\rpk-stelas\stelas-exploded.png"),
+    dict(id="arch-stelas", src=CAPTURES + r"\rpk-stelas\stelas-tall.png", crop=(0, 0.1, 1, 0.94)),
+    # Roof access hatch with ladders: Blender concept, alpha renders composed on studio grey. The price offer is never published.
+    dict(id="eng-roof-hatch", src=CAPTURES + r"\roof-hatch\roof-hatch.png"),
+    # LED crystals on two facades, page 3 of the presentation PDF at 200 dpi; title and footer with the complex name cropped out.
+    dict(id="eng-led-facade", src=CAPTURES + r"\led-facade\page3.png", crop=(0.075, 0.185, 0.745, 0.835)),
+    # SpaceRoom: Alucobond wall panels, Fusion sheet metal unfolded and nested for CNC routing; revision C of 30 November 2026.
+    dict(id="eng-spaceroom-sheets", src=AG + r"\SpaceRoom\Fusion\preview\cdr_page1.png", w=2000),
+    # SAF Avenue walk: in-progress UE 5.8 game map, real-time frames.
+    dict(id="vr-saf-garden", src=SAF_CLEAN + r"\final_garden_eye.jpg"),
+    dict(id="vr-saf-court", src=SAF_GAME + r"\o9_after_06_court_south.png"),
+    dict(id="vr-saf-field", src=SAF_GAME + r"\o15_field_top.png"),
+    # ICAO Security Week Kazakhstan: opening graphics only (no stock footage, people or airport shots).
+    dict(id="v-icao", kind="video", src=r"D:\Daniyar Astana\Air Security\ПРАВКИ\ICAO_2026_V_10.mp4", ss=6.1, t=8.3, crf=27, poster_at=2.6),
+    # Ankor Vitality: final doypack (front only), box concepts and doypack directions. Backs and dielines carry addresses: not published.
+    dict(id="b-vitality", src=VITALITY + r"\work\Яблоко_плюс25\студия\фото\10_лицо.png", w=1400),
+    dict(id="b-vitality-slice", src=VITALITY + r"\output\Vitality_Concepts\01_Яблочный_срез.png", w=1520),
+    dict(id="b-vitality-atlas", src=VITALITY + r"\output\Vitality_Concepts\02_Помологический_атлас.png", w=1520),
+    dict(id="b-vitality-seeds", src=VITALITY + r"\output\Vitality_Concepts\03_Ритм_семян.png", w=1520),
+    dict(id="b-vitality-harvest", src=VITALITY + r"\output\Vitality_Урожай_04_06\Показ_sRGB\Три_дойпака_sRGB.png", w=2000),
+    dict(id="b-killdez", src=W + r"\Logo DEZ\Изображение ChatGPT 8 окт. 2026 г., 18_03_23-1.png"),
 ]
 
 if __name__ == "__main__":

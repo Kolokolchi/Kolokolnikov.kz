@@ -351,6 +351,7 @@ function bentoCard(item, entries, index) {
   const frame = el('span', 'bento-media');
   if (data.video) frame.append(loopVideo(item.id, { label: item.title }), el('span', 'media-flag', 'Видео'));
   else frame.append(picture(item.id, { sizes: item.size === 'wide' ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw' }));
+  if (item.focus) frame.style.setProperty('--focus', item.focus);
   const caption = el('span', 'bento-caption');
   caption.append(el('strong', '', item.title), el('span', '', item.note));
   card.append(frame, caption);

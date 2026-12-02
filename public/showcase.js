@@ -11,6 +11,8 @@ if(params.has('demo')){
   }catch{project=undefined;}
 }
 const siteUrl=project?.demoUrl||project?.url;
+// A site with embed:false in projects.js refuses frames: show its screens here and link to the site itself.
+const canEmbed=Boolean(siteUrl)&&(Boolean(project.demoUrl)||project.embed!==false);
 // The frame gives a project site an opaque origin: its scripts cannot reach this page, its storage or other pages of
 // the origin (on GitHub Pages every project shares kolokolchi.github.io with the portfolio). Two cases keep their
 // own origin: the Sites demos under /demos/, which the owner's session opens, and a project marked frameSameOrigin
@@ -39,7 +41,7 @@ function renderGallery(){
 }
 function setMode(value){
   mode=value;
-  if(!siteUrl)mode='gallery';
+  if(!canEmbed)mode='gallery';
   if(mode==='gallery'&&!project.gallery.length)mode='live';
   document.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
   $('#frame-viewport').hidden=mode!=='live';$('#gallery-view').hidden=mode!=='gallery';
@@ -58,7 +60,8 @@ if(!project){
   $('#viewer-name').textContent=project.name;$('#viewer-status').textContent=`${project.type} · ${project.status}`;
   $('#back-link').href=project.hasCase===false?'demos/':`projects/${project.id}/`;
   $('#external-link').hidden=!siteUrl;if(siteUrl)$('#external-link').href=siteUrl;
-  $('[data-mode="live"]').disabled=!siteUrl;
+  $('[data-mode="live"]').disabled=!canEmbed;
+  if(siteUrl&&!canEmbed)$('[data-mode="live"]').title='Этот сайт не разрешает показ во встроенном окне. Нажмите «Открыть отдельно».';
   $('[data-mode="gallery"]').disabled=!project.gallery.length;
   $('#project-frame').title=`${project.name} — работающий сайт`;
   if(window.innerWidth<=600){device='mobile';document.querySelectorAll('[data-device]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device===device)));}
@@ -68,7 +71,7 @@ if(!project){
   $('#next-screen').addEventListener('click',()=>{if(screen<project.gallery.length-1){screen++;renderGallery();}});
   document.addEventListener('keydown',event=>{if(mode!=='gallery'||document.querySelector('dialog[open]')||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(event.key==='ArrowLeft')$('#previous-screen').click();if(event.key==='ArrowRight')$('#next-screen').click();});
   new ResizeObserver(fitFrame).observe($('#viewer-stage'));
-  setMode(siteUrl?'live':'gallery');
+  setMode(canEmbed?'live':'gallery');
   $('#about-title').textContent=project.name;$('#about-type').textContent=project.type;$('#about-description').textContent=project.description;
   $('#about-features').replaceChildren(...project.features.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));$('#case-link').href=project.hasCase===false?'demos/':`projects/${project.id}/`;
   if(project.hasCase===false)$('#case-link').textContent='Все демонстрации ↗';

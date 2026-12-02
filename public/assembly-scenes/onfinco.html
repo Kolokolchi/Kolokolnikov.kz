@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=1440"><title>ON FINANCE — native assembly scene</title><style>
+@font-face{font-family:Onest;src:url('../assets/assembly/onfinco/onest-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url('../assets/assembly/onfinco/onest-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191-2193,U+2212,U+2215}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/assembly/garilla/jetbrains-mono-cyrillic.woff2') format('woff2');font-weight:400 700;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/assembly/garilla/jetbrains-mono-latin.woff2') format('woff2');font-weight:400 700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191-2193,U+2212,U+2215}
+*{box-sizing:border-box}html,body{margin:0;width:1440px;height:1000px;overflow:hidden}body{position:relative;background:#fff;color:#192323;font:400 17px/1.55 Onest,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}h1,p{margin:0}*{animation:none!important;transition:none!important}
+.draft{position:absolute;left:0;right:0;top:0;height:30px;background:#fff0c9;color:#62480c;text-align:center;font-size:13px;font-weight:550;line-height:30px}
+.bar{position:absolute;left:0;right:0;top:30px;height:81px;background:#f6f7f3;border-bottom:1px solid #d9ded8}
+.logo{position:absolute;left:100px;top:52px;display:inline-flex;align-items:center;gap:10px;line-height:1}.logo i{display:grid;place-items:center;height:36px;min-width:50px;border-radius:8px;background:#9be15d;font-style:normal;font-weight:800;font-size:20px;letter-spacing:-.03em}.logo b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#2e9bff}.logo small{display:block;margin-top:3px;font-size:9.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+.nav{position:absolute;left:382px;top:59px;display:flex;gap:24px;font-size:14px;font-weight:540;line-height:22px;white-space:nowrap}.nav .on{color:#205e86;text-decoration:underline;text-underline-offset:5px}
+.lime{position:absolute;left:1211px;top:48px;width:129px;height:44px;border-radius:9px;background:#9be15d;display:grid;place-items:center;font-size:15px;font-weight:650}
+.eye{position:absolute;left:100px;top:181px;font-size:14px;font-weight:550;line-height:22px;color:#205e86}
+h1{position:absolute;left:100px;top:224px;width:563px;font-size:73.4px;font-weight:590;line-height:75.6px;letter-spacing:-2.94px}
+.sub{position:absolute;left:100px;top:468px;width:563px;font-size:47.7px;font-weight:480;line-height:53.5px;letter-spacing:-1.43px;color:#205e86}
+.lead{position:absolute;left:100px;top:596px;width:563px;font-size:18.7px;line-height:28.45px;color:#53605d}
+.ghost{position:absolute;left:100px;top:707px;width:205px;height:52px;border:1px solid #d9ded8;border-radius:9px;display:grid;place-items:center;font-weight:650;font-size:16px}
+.term{position:absolute;left:721px;top:181px;width:619px;height:666px;border-radius:14px;background:#142020}
+.abs{position:absolute;color:rgba(243,245,247,.7);font-size:14px;font-weight:550;line-height:22px}
+.tag{font:400 11px/17px 'JetBrains Mono',monospace;letter-spacing:.66px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(255,255,255,.14);border-radius:6px;white-space:nowrap}
+.tabs{position:absolute;left:749px;top:283px;height:53px;padding:5px;display:flex;gap:6px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#1c2b2b;color:rgba(243,245,247,.72);font-size:15px;font-weight:600;line-height:41px;white-space:nowrap}.tabs span{padding:0 15px}.tabs .on{border-radius:9px;background:#9be15d;color:#192323}
+.row{position:absolute;left:749px;width:563px;height:45px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(255,255,255,.1);font:400 12px/18px 'JetBrains Mono',monospace;letter-spacing:.48px;text-transform:uppercase;color:rgba(243,245,247,.7)}.row b{font-size:14px;font-weight:600;letter-spacing:0;color:#f3f5f7}.row .pos{color:#9be15d}
+.note{position:absolute;left:749px;top:749px;width:563px;padding-left:13px;border-left:2px solid #9be15d;font-size:15px;line-height:23.25px;color:rgba(243,245,247,.7)}.note b{color:#f3f5f7}
+</style></head><body><!-- Native ON FINANCE source: D:\Anti-Gravity\onfinco.ru\site (pages/upravlencheskiy-uchet.astro, components/ManagementDemo.astro, Logo.astro, styles/global.css). Phone numbers are left out. Fonts: Onest and JetBrains Mono (OFL). Numbers are the site's own labelled example. -->
+<div class="bar"></div><div class="term"></div>
+<div class="draft" data-assembly-layer data-from="0,-30,0" data-order="0">Демонстрационная версия. Данные бюро проходят проверку.</div>
+<div class="logo" data-assembly-layer data-from="-34,-16,0" data-order="0"><i>ON</i><span><b>FINANCE</b><small>consulting</small></span></div>
+<div class="nav" data-assembly-layer data-from="0,-26,0" data-order="1"><span>Услуги</span><span class="on">Управленческий учёт</span><span>Цены</span><span>Календарь</span><span>Разборы</span><span>О бюро</span></div>
+<span class="lime" data-assembly-layer data-from="34,-16,0" data-order="1">Диагностика</span>
+<p class="eye" data-assembly-layer data-from="-40,10,0" data-order="2">уровень 3 · финансовый отдел</p>
+<h1 data-assembly-layer data-from="-60,20,0" data-order="2">Видно, сколько бизнес заработал</h1>
+<p class="sub" data-assembly-layer data-from="-60,30,0" data-order="3">и хватит ли денег<br>на платежи</p>
+<p class="lead" data-assembly-layer data-from="-44,30,0" data-order="4">Каждый месяц — три отчёта на понятном языке: движение денег, прибыли и убытки, платёжный календарь. Без отдельного финансового директора в штате.</p>
+<span class="ghost" data-assembly-layer data-from="-30,36,0" data-order="5">Пройти диагностику</span>
+<p class="abs" style="left:749px;top:209px" data-assembly-layer data-from="40,-20,0" data-order="3">отчёты, которые вы получаете каждый месяц</p><span class="abs tag" style="left:749px;top:240px" data-assembly-layer data-from="40,-14,0" data-order="3">Пример: торговая компания, 12 сотрудников</span>
+<div class="tabs" data-assembly-layer data-from="50,-10,0" data-order="4"><span class="on">Движение денег</span><span>Прибыли и убытки</span><span>Платёжный календарь</span></div>
+<div class="row" style="top:354.6px" data-assembly-layer data-from="70,0,0" data-order="4"><span>Поступления от покупателей</span><b class="pos">3 650 000 ₽</b></div>
+<div class="row" style="top:401.3px" data-assembly-layer data-from="70,0,0" data-order="4"><span>Оплата поставщикам</span><b>−2 310 000 ₽</b></div>
+<div class="row" style="top:448.0px" data-assembly-layer data-from="70,0,0" data-order="5"><span>Зарплата и взносы</span><b>−780 000 ₽</b></div>
+<div class="row" style="top:494.7px" data-assembly-layer data-from="70,0,0" data-order="5"><span>Налоги</span><b>−186 400 ₽</b></div>
+<div class="row" style="top:541.4px" data-assembly-layer data-from="70,0,0" data-order="6"><span>Аренда</span><b>−180 000 ₽</b></div>
+<div class="row" style="top:588.1px" data-assembly-layer data-from="70,0,0" data-order="7"><span>Реклама</span><b>−95 000 ₽</b></div>
+<div class="row" style="top:634.8px" data-assembly-layer data-from="70,0,0" data-order="7"><span>Прочие расходы</span><b>−60 000 ₽</b></div>
+<div class="row" style="top:687.5px;border:0;border-top:1px solid rgba(255,255,255,.24)" data-assembly-layer data-from="70,10,0" data-order="9"><span>Денег прибавилось за месяц</span><b class="pos">38 600 ₽</b></div>
+<p class="note" data-assembly-layer data-from="40,30,0" data-order="10"><b>Прибыль 344 000 ₽, а денег прибавилось только 38 600 ₽.</b> Так бывает: деньги осели в запасах и в долгах покупателей. Отчёт о движении денег показывает, где именно.</p>
+</body></html>

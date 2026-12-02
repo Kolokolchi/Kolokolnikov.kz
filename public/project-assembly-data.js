@@ -2,6 +2,9 @@
 // Screenshots serve only as a static loading/error fallback in the parent.
 export const assemblyDesigns = {
   garilla: { width: 1440, height: 1000, paper: '#050505', scene: 'assembly-scenes/garilla.html' },
+  falcon: { width: 1440, height: 1000, paper: '#e9e6df', scene: 'assembly-scenes/falcon.html' },
+  onfinco: { width: 1440, height: 1000, paper: '#ffffff', scene: 'assembly-scenes/onfinco.html' },
+  smartlight: { width: 1440, height: 1000, paper: '#f7f8f2', scene: 'assembly-scenes/smartlight.html' },
   izum: { width: 1440, height: 1000, paper: '#ffffff', scene: 'assembly-scenes/izum.html' },
   vodostok: { width: 1440, height: 1000, paper: '#ffffff', scene: 'assembly-scenes/vodostok.html' },
   rmx: { width: 1440, height: 1000, paper: '#20211f', scene: 'assembly-scenes/rmx.html' },

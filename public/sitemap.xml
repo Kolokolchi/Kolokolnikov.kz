@@ -11,7 +11,15 @@
     <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/garilla/</loc>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/garilla.webp</image:loc></image:image>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/garilla-rig.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/garilla-coating.webp</image:loc></image:image>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/garilla-quiz.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/falcon/</loc>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/falcon.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/falcon-detail.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/falcon-carousel.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/falcon-mobile.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/sensata-tours/</loc>
@@ -21,6 +29,13 @@
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/sensata-tours-studio.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/onfinco/</loc>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/onfinco.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/onfinco-cashgap.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/onfinco-diagnostics.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/onfinco-calendar.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/rpk/</loc>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/rpk.webp</image:loc></image:image>
   </url>
@@ -28,6 +43,11 @@
     <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/ankor/</loc>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/ankor.webp</image:loc></image:image>
     <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/ankor-products.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/smartlight/</loc>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/smartlight.webp</image:loc></image:image>
+    <image:image><image:loc>https://kolokolchi.github.io/Kolokolnikov.kz/assets/projects/smartlight-screens.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://kolokolchi.github.io/Kolokolnikov.kz/projects/vodostok/</loc>

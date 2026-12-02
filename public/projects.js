@@ -1,14 +1,24 @@
 // Add a project here. Use only public/demo content: this static catalogue is not access control.
 // demoUrl: a build hosted here. url: the original publication, kept as a reference.
+// embed:false: the site forbids frames (X-Frame-Options / CSP), so the showcase opens its screens and links to the site.
 export const projects = [
   {
     id:'garilla', name:'GARILLA_GARAGE', category:'website', type:'Сайт с 3D-стендом', status:'Опубликован',
     summary:'Тюнинг-ателье для рамных внедорожников: 3D-разбор и расчёт сметы.',
-    description:'Одностраничный сайт внедорожного тюнинг-ателье в стиле «Трафарет и шагрень»: плакатная типографика, срезы как у букв логотипа, фактура RAPTOR. В 3D-стенде «Анатомия рамника» кузов поднимается над рамой и разбирается на 36 узлов с 11 зонами коррозии и 7 доработками. Калькулятор из пяти шагов собирает заявку для WhatsApp.',
-    features:['3D-стенд на three.js: 36 узлов, 11 зон коррозии, 7 доработок','Лаборатория покрытий RAPTOR и слайдер «до/после»','Калькулятор-заявка из пяти шагов','Галерея проектов и раздел об автотуризме'],
+    description:'Одностраничный сайт внедорожного тюнинг-ателье в стиле «Трафарет и шагрень»: плакатная типографика, срезы как у букв логотипа, фактура RAPTOR. В 3D-стенде посетитель выбирает одну из пяти машин, поднимает кузов над рамой и разбирает её на узлы: отмечены 11 зон коррозии и 7 доработок. На первом экране сменяются семь работ мастерской, калькулятор из пяти шагов собирает заявку для WhatsApp, Telegram или MAX.',
+    features:['3D-стенд на three.js: пять машин, 36 узлов, 11 зон коррозии, 7 доработок','Лаборатория покрытий: машина на фото перекрашивается вживую','Каталог оборудования и семь работ на первом экране','Калькулятор-заявка из пяти шагов для трёх мессенджеров'],
     tags:['3D','React','Брендинг'], image:'assets/projects/garilla.webp',
-    url:'https://kolokolchi.github.io/garilla-garage/', repository:'https://github.com/Kolokolchi/garilla-garage',
-    gallery:[{src:'assets/projects/garilla.webp',caption:'Первый экран опубликованной версии GARILLA_GARAGE'},{src:'assets/projects/garilla-rig.webp',caption:'3D-стенд «Анатомия рамника»: кузов над рамой, отмечены зоны коррозии. Модель Defender 110 — meeww, Sketchfab, CC BY 4.0'},{src:'assets/projects/garilla-quiz.webp',caption:'Калькулятор сметы: пять шагов до заявки'}]
+    url:'https://garillagarage.ru/', embed:false, repository:'https://github.com/Kolokolchi/garilla-garage',
+    gallery:[{src:'assets/projects/garilla.webp',caption:'Первый экран сайта на домене garillagarage.ru'},{src:'assets/projects/garilla-rig.webp',caption:'3D-стенд: машина собрана, отмечены зоны коррозии. Модель Defender 110 — meeww, Sketchfab, CC BY 4.0'},{src:'assets/projects/garilla-coating.webp',caption:'Лаборатория покрытий: фактура и оттенок меняются прямо на фото'},{src:'assets/projects/garilla-quiz.webp',caption:'Калькулятор сметы: пять шагов до заявки. Телефон скрыт'}]
+  },
+  {
+    id:'falcon', name:'FALCON', category:'website', type:'Интерактивная презентация', status:'Опубликован',
+    summary:'Коллекция мерча, которую листают, крутят и рассматривают вблизи.',
+    description:'Презентация пятнадцати объектов мерча FALCON для Izum Design & Production. Вещи стоят по кругу на одном полу и листаются колесом, свайпом или перетаскиванием. Выбранный объект летит к камере, студия заливается жёлтым, и вещь поворачивается покадрово, пока посетитель проходит главы об описании, материалах и брендировании. Сделано на чистом HTML, CSS и JavaScript, без библиотек.',
+    features:['Карусель из 15 объектов: колесо, свайп, клавиатура','Покадровый оборот вещи, до 119 кадров','Главы: описание, материалы, брендирование','Версия для телефона'],
+    tags:['Мерч','JavaScript','360°'], image:'assets/projects/falcon.webp',
+    url:'https://kolokolchi.github.io/falcon-merch/', repository:'https://github.com/Kolokolchi/falcon-merch',
+    gallery:[{src:'assets/projects/falcon.webp',caption:'Карусель коллекции: объект в центре парит между двумя подиумами'},{src:'assets/projects/falcon-detail.webp',caption:'Карточка объекта: вещь у камеры, фон залит фирменным жёлтым'},{src:'assets/projects/falcon-carousel.webp',caption:'Середина коллекции: шопер из гибкого стекла'},{src:'assets/projects/falcon-mobile.webp',caption:'Карусель на телефоне'}]
   },
   {
     id:'sensata-tours', name:'Sensata 360°', category:'product', type:'Движок 3D-туров и редактор', status:'Опубликован',
@@ -20,13 +30,22 @@ export const projects = [
     gallery:[{src:'assets/projects/sensata-tours.jpg',caption:'Аэропанорама ЖК NYGMET в собственном движке: метки, фильтры инфраструктуры и переключатель зон'},{src:'assets/projects/sensata-tours-complexes.webp',caption:'Витрина: пять жилых комплексов в одном окне'},{src:'assets/projects/sensata-tours-apartment.webp',caption:'Квартира: тур по комнатам с планировкой и точками перехода'},{src:'assets/projects/sensata-tours-studio.jpg',caption:'Sensata 360° Studio: замена панорамы, стартовый ракурс и калибровка компаса'}]
   },
   {
+    id:'onfinco', name:'ON FINANCE', category:'website', type:'Сайт бухгалтерского бюро', status:'Демонстрационная версия',
+    summary:'Бухгалтерия на понятном языке: диагностика, календарь и отчёты.',
+    description:'Новый сайт бухгалтерского бюро из Краснодара. Вместо списка услуг посетитель сразу пробует инструменты: диагностика из семи вопросов показывает, что изменится в налогах в 2027 году, калькулятор считает стоимость, налоговый календарь собирает сроки под форму бизнеса и выгружает их в .ics. Демо управленческого отчёта объясняет, почему прибыль есть, а денег на счёте нет. Данные бюро ещё проходят проверку, о чём на сайте сказано прямо.',
+    features:['Диагностика из семи вопросов с объяснением ответа','Налоговый календарь 2027 с выгрузкой в .ics','Демо отчётов: движение денег, прибыль, платёжный календарь','Калькулятор стоимости и разборы простым языком'],
+    tags:['Astro','TypeScript','Финансы'], image:'assets/projects/onfinco.webp',
+    url:'https://kolokolchi.github.io/onfinco/', repository:'https://github.com/Kolokolchi/onfinco',
+    gallery:[{src:'assets/projects/onfinco.webp',caption:'Управленческий учёт: пример отчёта о движении денег. Цифры — учебный пример сайта, телефон скрыт'},{src:'assets/projects/onfinco-cashgap.webp',caption:'Кассовый разрыв через 23 дня: пример платёжного календаря'},{src:'assets/projects/onfinco-diagnostics.webp',caption:'Результат диагностики: что срочно, а что полезно знать'},{src:'assets/projects/onfinco-calendar.webp',caption:'Налоговый календарь 2027: сроки под форму бизнеса и режим'}]
+  },
+  {
     id:'rpk', name:'RPK', category:'website', type:'Корпоративный сайт', status:'Опубликован',
     summary:'Рекламное производство — от каталога технологий до готовых объектов.',
     description:'Сайт рекламно-производственной компании в Алматы. Каталог связывает технологии изготовления, варианты применения и решения для разных объектов.',
     features:['Каталог направлений и технологий','Решения по типам объектов','Галерея выполненных работ','Адаптивная версия и форма обращения'],
     tags:['Каталог','Next.js','Фирменный стиль'], image:'assets/projects/rpk.webp',
-    url:'https://kolokolchi.github.io/rpk-site/', repository:'https://github.com/Kolokolchi/rpk-site',
-    gallery:[{src:'assets/projects/rpk.webp',caption:'Первый экран опубликованной версии RPK'}]
+    url:'https://www.rpk.kz/', embed:false, repository:'https://github.com/Kolokolchi/rpk-site',
+    gallery:[{src:'assets/projects/rpk.webp',caption:'Первый экран сайта на домене rpk.kz'}]
   },
   {
     id:'ankor', name:'Ankor', category:'website', type:'Сайт с каталогом', status:'Опубликован',
@@ -36,6 +55,14 @@ export const projects = [
     tags:['Редизайн','Каталог','Корзина'], image:'assets/projects/ankor.webp',
     demoUrl:'demos/ankor/', url:'https://kolokolchi.github.io/ankor-life/', repository:'https://github.com/Kolokolchi/ankor-life',
     gallery:[{src:'assets/projects/ankor.webp',caption:'Главный экран опубликованного редизайна Ankor'},{src:'assets/projects/ankor-products.webp',caption:'Каталог продуктов RENOVA и DETOX'}]
+  },
+  {
+    id:'smartlight', name:'Smart Light Control', category:'product', type:'Приложение', status:'Android-приложение, локальная сборка',
+    summary:'Пульт дополнительного света внедорожника на телефоне.',
+    description:'Приложение для управления дополнительным светом автомобиля — упрощённая версия Patrol Control, где оставлен только свет. Шесть зон включаются переключателями или прямо на схеме вокруг машины, готовые сценарии меняют весь свет одним нажатием. Вид приложения подбирается под автомобиль: в каталоге 35 оформлений. Связь с модулем идёт по Bluetooth, сопряжение — по QR-коду. На снимках офлайн-режим без подключённого автомобиля.',
+    features:['Шесть зон света и четыре сценария','Схема лучей вокруг автомобиля, крен и тангаж','35 оформлений под марки и 9 тем интерфейса','Bluetooth-модуль, голосовое управление, RU / EN'],
+    tags:['Приложение','React','Android'], image:'assets/projects/smartlight.webp', url:null, repository:null,
+    gallery:[{src:'assets/projects/smartlight.webp',caption:'Виджеты приложения, разложенные на широкий кадр. Офлайн-режим, автомобиль не подключён'},{src:'assets/projects/smartlight-screens.webp',caption:'Экраны телефона: свет, схема вокруг автомобиля, каталог оформлений'}]
   },
   {
     id:'vodostok', name:'Воду в сток', category:'website', type:'Магазин с 3D-калькулятором', status:'Опубликован',

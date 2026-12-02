@@ -25,8 +25,8 @@
 .wordmark{font-weight:900;font-size:15px;letter-spacing:.02em;color:#ede4d0;line-height:1;white-space:nowrap}
 .red{color:#f6261a}.bone{color:#ede4d0}
 .status{margin-top:6px;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a09f9c;line-height:1}
-.status i{width:6px;height:6px;border-radius:50%;background:#f5b31a}
-.links{display:flex;align-items:center;gap:28px}
+.status i{width:6px;height:6px;border-radius:50%;background:#1f9d63}
+.links{display:flex;align-items:center;gap:20px}
 .links span{padding:8px 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,228,208,.7);white-space:nowrap}
 .actions{display:flex;align-items:center;gap:12px}
 .cut{--cut:10px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
@@ -49,6 +49,14 @@
 .badge{position:absolute;left:1193px;top:544px;width:184px;height:184px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));z-index:3}
 .badge svg{position:absolute;inset:0;width:100%;height:100%}
 .badge img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.marks{display:flex;gap:8px;padding-left:12px;border-left:1px solid rgba(237,228,208,.3);color:#f6261a}
+/* Project switcher */
+.slide{position:absolute;left:1012px;top:100px;width:380px;height:136px;padding:15px 16px 0 20px;border-left:4px solid #f6261a;background:rgba(10,10,10,.82);z-index:3}
+.slide .no{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f6261a;line-height:12px}
+.slide .car{margin-top:3px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:36px;line-height:36px;text-transform:uppercase;color:#ede4d0;white-space:nowrap}
+.slide svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.slide .car svg{color:#f6261a;width:22px;height:22px}
+.bars{position:absolute;left:20px;top:98px;width:238px;display:flex;gap:6px}.bars i{flex:1;height:3px;background:linear-gradient(90deg,#f6261a var(--fill,0%),rgba(237,228,208,.25) 0)}.bars i:first-child{--fill:82%}
+.arrows{position:absolute;right:16px;top:80px;display:flex;gap:6px}.arrows span{width:40px;height:40px;display:grid;place-items:center;background:rgba(237,228,208,.1);color:#ede4d0}
 /* Stats plate */
 .stats{position:absolute;left:0;right:0;top:892px;border-top:1px solid rgba(255,255,255,.12);z-index:3}
 .stats dl{margin:0 48px;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -62,16 +70,17 @@
 </style></head><body><!-- Native GARILLA_GARAGE source: website/src/components/Hero.tsx, Navbar.tsx, ui.tsx, index.css (theme «Трафарет и шагрень»). The hero photograph and its slanted cut are one stationary element. Fonts: Google Fonts (OFL). -->
 <div class="panel" aria-hidden="true"><div class="panel-cut"><img src="../assets/assembly/garilla/hero-ford-f350.webp" alt=""></div><svg class="slash" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="21" y1="0" x2="0" y2="100" stroke="#F6261A" stroke-width="5" vector-effect="non-scaling-stroke"/><line x1="22.6" y1="0" x2="1.6" y2="100" stroke="#EDE4D0" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
 <div class="nav">
-<div class="brand" data-assembly-layer data-from="-36,-20,0" data-order="0"><img src="../assets/assembly/garilla/logo-circle.webp" alt="GARILLA_GARAGE"><div><div class="wordmark wide">GARILLA<span class="red">_</span>GARAGE</div><div class="status mono"><i></i><span>Сегодня: 09:00–20:00</span></div></div></div>
-<div class="links mono" data-assembly-layer data-from="0,-24,0" data-order="1"><span>Покрытия</span><span>Услуги</span><span>3D-стенд</span><span>Процесс</span><span>Проекты</span><span>Автотуризм</span><span>Отзывы</span><span>Контакты</span></div>
+<div class="brand" data-assembly-layer data-from="-36,-20,0" data-order="0"><img src="../assets/assembly/garilla/logo-circle.webp" alt="GARILLA_GARAGE"><div><div class="wordmark wide">GARILLA<span class="red">_</span>GARAGE</div><div class="status mono"><i></i><span>Открыто до 20:00</span></div></div></div>
+<div class="links mono" data-assembly-layer data-from="0,-24,0" data-order="1"><span>Услуги</span><span>3D-стенд</span><span>Покрытия</span><span>Процесс</span><span>Каталог</span><span>Проекты</span><span>Отзывы</span><span>Контакты</span></div>
 <div class="actions" data-assembly-layer data-from="36,-20,0" data-order="2"><span class="phone cut"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="btn btn-red cut wide">Смета за 30 сек<svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
 </div>
-<div class="gps mono" data-assembly-layer data-from="-40,18,0" data-order="3"><div><b></b><span>44.9838° N, 38.9507° E</span></div><div>Внедорожное тюнинг-ателье • Яблоновский / Краснодар</div></div>
+<div class="gps mono" data-assembly-layer data-from="-40,18,0" data-order="3"><div><b></b><span>44.9838° N, 38.9507° E</span></div><div>Покраска RAPTOR, антикор и тюнинг 4×4 • Яблоновский / Краснодар</div></div>
 <h1 class="title t1 display" data-assembly-layer data-from="-70,30,0" data-order="4">Обрети</h1>
-<div class="title t2 display" data-assembly-layer data-from="-90,40,0" data-order="5">характер<span class="bone">.</span></div>
+<div class="title t2 display" data-assembly-layer data-from="-90,40,0" data-order="5">характер</div>
+<div class="slide" data-assembly-layer data-from="70,-20,0" data-order="6"><div class="no mono">№ 01 / 07 • от рамы • RAPTOR</div><div class="car display">Ford F-350 Super Duty<svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="arrows"><span class="cut"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span><span class="cut"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></div></div>
 <div class="badge" data-assembly-layer data-from="60,40,-50" data-order="6"><svg viewBox="0 0 200 200" style="transform:rotate(62deg)"><defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><circle cx="100" cy="100" r="99" fill="#0A0A0A"/><text fill="#EDE4D0" font-size="12.5" font-weight="700" style="font-family:Unbounded,sans-serif;letter-spacing:.12em"><textPath href="#ring" textLength="534" lengthAdjust="spacing">#ОБРЕТИХАРАКТЕР ✕ СТРОИМ ✕ КРАСИМ ✕ УЛУЧШАЕМ ✕</textPath></text></svg><img src="../assets/assembly/garilla/logo-circle.webp" alt=""></div>
 <div class="lead" data-assembly-layer data-from="-44,32,0" data-order="7"><div class="wide">Защити авто <span class="red">от рамы до крыши</span></div><p>Наносим защитное покрытие <strong>RAPTOR U-POL</strong>, возвращаем к жизни рамные внедорожники «от рамы», делаем антикор <strong>DINITROL</strong> и комплектуем авто для настоящего автотуризма. Строим, красим, улучшаем.</p></div>
-<div class="cta" data-assembly-layer data-from="40,36,0" data-order="8"><span class="btn btn-red cut wide">Рассчитать стоимость<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg></span><span class="btn btn-ghost cut wide"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в WhatsApp</span></div>
+<div class="cta" data-assembly-layer data-from="40,36,0" data-order="8"><span class="btn btn-red cut wide">Рассчитать стоимость<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg></span><span class="btn btn-ghost cut wide">Написать нам<span class="marks"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" stroke-width="5"/><path d="M6 14.5V21l4-2.4" stroke-width="3"/></svg></span></span></div>
 <div class="stats" data-assembly-layer data-from="0,34,0" data-order="9"><dl>
 <div><dt class="mono">в Instagram</dt><dd><span class="v display">13.6K+</span><span class="s">1 439+ живых публикаций</span></dd></div>
 <div><dt class="mono">Яндекс Карты</dt><dd><span class="v display">4.3<em>★</em></span><span class="s">37 оценок — честная репутация</span></dd></div>
