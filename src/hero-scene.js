@@ -252,24 +252,44 @@ export function createHeroScene(canvas, { hero = canvas?.parentElement } = {}) {
       main: new THREE.Color(item.main), light: new THREE.Color(item.light), deep: new THREE.Color(item.deep),
     }));
     const composition = { x: 0, y: 0, scale: 1 };
+    // Height of the tilted mark on screen, in world units at scale 1.
+    const SCULPTURE_HEIGHT = 4.1;
 
-    function resize() {
+    function resize(force = false) {
       const bounds = canvas.getBoundingClientRect();
       const nextWidth = Math.max(1, Math.round(bounds.width));
       const nextHeight = Math.max(1, Math.round(bounds.height));
-      if (nextWidth === width && nextHeight === height) return;
+      if (!force && nextWidth === width && nextHeight === height) return;
       width = nextWidth;
       height = nextHeight;
-      narrow = width < 760;
+      // Phones and portrait tablets get the stacked composition.
+      narrow = width < 760 || width / height < 0.82;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.25 : 1.5));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       const worldHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const worldWidth = worldHeight * camera.aspect;
-      composition.scale = narrow ? Math.min(0.94, worldWidth * 0.86 / 5.6) : Math.min(1.22, worldWidth * 0.46 / 5.6);
-      composition.x = narrow ? 0 : worldWidth * 0.23;
-      composition.y = narrow ? worldHeight * 0.28 : worldHeight * 0.025;
+      if (narrow) {
+        // The mark sits in the free band between the header (or the label row, when it is
+        // shown) and the title, and never grows past that band: on a short phone it gets
+        // smaller instead of covering the heading.
+        const frame = hero.getBoundingClientRect();
+        const title = hero.querySelector('h1')?.getBoundingClientRect();
+        const labels = hero.querySelector('.hero-top')?.getBoundingClientRect();
+        const header = document.querySelector('.site-header')?.getBoundingClientRect();
+        const bandTop = labels?.height ? labels.bottom - frame.top : (header?.height || 60);
+        const bandBottom = title?.height ? title.top - frame.top : height * 0.38;
+        const band = Math.max(72, bandBottom - bandTop);
+        const fit = band * 1.16 * (worldHeight / height) / SCULPTURE_HEIGHT;
+        composition.scale = Math.min(0.94, worldWidth * 0.86 / 5.6, fit);
+        composition.x = 0;
+        composition.y = worldHeight * (0.5 - (bandTop + band * 0.5) / height);
+      } else {
+        composition.scale = Math.min(1.22, worldWidth * 0.46 / 5.6);
+        composition.x = worldWidth * 0.23;
+        composition.y = worldHeight * 0.025;
+      }
       sculpture.scale.setScalar(composition.scale);
       key.shadow.mapSize.set(narrow ? 512 : 1024, narrow ? 512 : 1024);
       key.shadow.needsUpdate = true;
@@ -424,6 +444,13 @@ export function createHeroScene(canvas, { hero = canvas?.parentElement } = {}) {
     updateScene(0);
     draw();
     animationFrame = window.requestAnimationFrame(frame);
+    // The title moves when the display font arrives; the stacked composition follows it.
+    document.fonts?.ready.then(() => {
+      if (destroyed || contextLost) return;
+      resize(true);
+      updateScene(0);
+      if (paused) draw();
+    });
 
     return {
       setPaused(value) {

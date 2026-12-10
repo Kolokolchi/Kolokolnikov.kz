@@ -603,8 +603,7 @@ function renderDecks() {
   track.addEventListener('click', event => { if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; } }, true);
 }
 // Scroll-linked "deal": the covers start as one pile at the first slot and spread into the
-// row while the shelf scrolls through the viewport (same window as the site assemblies:
-// start once the shelf is fully visible, play over 75% of the viewport height).
+// row while the shelf scrolls into the viewport (same window as the site assemblies).
 function dealDecks(shelf, track) {
   const cards = [...track.children];
   if (!cards.length) return;
@@ -621,9 +620,10 @@ function dealDecks(shelf, track) {
     const viewport = innerHeight;
     let progress = 1;
     if (!reducedMotion.matches) {
+      // Dealt while the shelf rises into view; complete once its centre reaches mid-screen.
       const center = rect.top + rect.height / 2;
-      const startAt = Math.max(viewport * .35, Math.min(viewport * .7, viewport - rect.height / 2 - 32));
-      const endAt = startAt - viewport * .75;
+      const startAt = viewport * .98;
+      const endAt = viewport * .54;
       progress = Math.max(0, Math.min(1, (startAt - center) / (startAt - endAt)));
     }
     cards.forEach((card, index) => {

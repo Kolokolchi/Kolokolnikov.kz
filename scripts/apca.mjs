@@ -86,6 +86,9 @@ export function lc(text, background) {
 
 // x-height / em, measured from the OS/2 tables of the fonts the site renders.
 export const X_HEIGHT = {
+  'golos text': 0.53,
+  'jetbrains mono': 0.55,
+  'sofia sans xc': 0.5,
   manrope: 0.54,
   unbounded: 0.566,
   georgia: 0.481,

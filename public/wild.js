@@ -17,6 +17,47 @@ if (!reducedMotion.matches) {
   }
 }
 
+// Manifest: the words light up as the heading travels through the viewport (complete without JS).
+const litHeading = document.querySelector('[data-lit]');
+if (litHeading) {
+  const words = litHeading.textContent.trim().split(/\s+/);
+  litHeading.setAttribute('aria-label', litHeading.textContent.trim());
+  litHeading.replaceChildren(...words.flatMap((word, index) => {
+    const span = document.createElement('span');
+    span.className = 'lit-word';
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = word;
+    return index ? [' ', span] : [span];
+  }));
+  const spans = [...litHeading.querySelectorAll('.lit-word')];
+  let litFrame = 0;
+  const light = () => {
+    litFrame = 0;
+    const rect = litHeading.getBoundingClientRect();
+    const start = window.innerHeight * .88, end = window.innerHeight * .36;
+    const progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * .5)));
+    const lit = Math.round(progress * spans.length);
+    spans.forEach((span, index) => span.classList.toggle('is-lit', index < lit));
+  };
+  const scheduleLight = () => { if (!litFrame) litFrame = requestAnimationFrame(light); };
+  litHeading.classList.add('lit-ready');
+  light();
+  window.addEventListener('scroll', scheduleLight, { passive: true });
+  window.addEventListener('resize', scheduleLight);
+  reducedMotion.addEventListener('change', light);
+}
+
+// Local time of the studio: Kazakhstan keeps a fixed UTC+5 all year.
+const clock = document.querySelector('[data-clock]');
+if (clock) {
+  const tick = () => {
+    const now = new Date(Date.now() + 5 * 3600e3);
+    clock.textContent = `${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')} UTC+5`;
+  };
+  tick();
+  setInterval(tick, 15e3);
+}
+
 const hero = document.querySelector('.hero');
 let heroScene = null;
 import('./hero-scene.js').then(({ createHeroScene }) => {

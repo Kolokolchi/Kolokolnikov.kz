@@ -164,11 +164,12 @@ function head(ctx, { styles = [], prefix, ...meta }) {
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="theme-color" content="#0c1016">',
+    '<meta name="theme-color" content="#0b0c0e">',
     '<meta name="color-scheme" content="dark">',
     ...seoMeta(ctx, meta),
     `<link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">`,
-    `<link rel="preload" href="${prefix}assets/unbounded-400.ttf" as="font" type="font/ttf" crossorigin>`,
+    ...['sofia-sans-extra-condensed-cyrillic', 'sofia-sans-extra-condensed-latin', 'golos-text-cyrillic']
+      .map(name => `<link rel="preload" href="${prefix}assets/fonts/${name}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`),
     `<link rel="stylesheet" href="${prefix}styles.css">`,
     ...styles.map(file => `<link rel="stylesheet" href="${prefix}${file}">`),
     `<script src="${prefix}theme.js"></script>`,
@@ -233,7 +234,10 @@ async function patchStaticPage(ctx, outDir, config, contact, verification) {
   return { file: config.file, title: config.title, description: config.description };
 }
 
-const brandLink = (prefix, accent = 'blue') => `<a class="brand" href="${prefix}" aria-label="${BRAND_NAME} — главная"><img src="${prefix}assets/brand/mark-${accent}.svg" data-brand-mark width="57" height="39" alt=""><span>Korney<br>Kolokolnikov.</span></a>`;
+const brandLink = (prefix, accent = 'blue') => `<a class="brand" href="${prefix}" aria-label="${BRAND_NAME} — главная"><img src="${prefix}assets/brand/mark-${accent}.svg" data-brand-mark width="57" height="39" alt=""><span>Korney Kolokolnikov<span class="brand-period">.</span></span></a>`;
+
+// Inner pages share one bar: the brand on the left, one way back on the right.
+const siteHeader = (prefix, back, accent = 'blue') => `<header class="site-header simple-header" data-tone="dark"><div class="header-bar wrap">${brandLink(prefix, accent)}<a class="text-link" href="${back.href}">← ${escapeHtml(back.label)}</a></div></header>`;
 
 function breadcrumbs(items) {
   const links = items.map((item, index) => index === items.length - 1
@@ -328,7 +332,7 @@ async function projectPage(ctx, project, index, list, contact) {
   const next = list[(index + 1) % list.length];
 
   const body = `<a class="skip-link" href="#case-content">К содержимому</a>
-<header class="site-header simple-header wrap">${brandLink(prefix)}<a class="text-link" href="${prefix}#work">← Все проекты</a></header>
+${siteHeader(prefix, { href: `${prefix}#work`, label: 'Все проекты' })}
 <main id="case-content" class="wrap">
 <div class="page-intro">${breadcrumbs(crumbs)}<p class="section-kicker">${escapeHtml(project.type)}</p><h1>${escapeHtml(project.name)}</h1><p>${escapeHtml(project.summary)}</p><div class="case-metadata">${metadata}</div></div>
 <img class="case-hero" src="${prefix}${project.image}" alt="${escapeHtml(`${project.name} — ${heroCaption}`)}" width="${hero.width}" height="${hero.height}" fetchpriority="high" decoding="async">
@@ -369,7 +373,7 @@ async function projectsHub(ctx, list, contact) {
     ],
   };
   const body = `<a class="skip-link" href="#hub-content">К содержимому</a>
-<header class="site-header simple-header wrap">${brandLink(prefix)}<a class="text-link" href="${prefix}#work">← На главную</a></header>
+${siteHeader(prefix, { href: `${prefix}#work`, label: 'На главную' })}
 <main id="hub-content" class="wrap">
 <div class="page-intro">${breadcrumbs(crumbs)}<p class="section-kicker">Избранные проекты</p><h1>Сайты, интерфейсы и продукты</h1><p>От идеи до работающего результата: ${plural(list.length, ['кейс', 'кейса', 'кейсов'])} с задачами, решениями и экранами.</p></div>
 <ol class="hub-grid">${cards.join('')}</ol>
@@ -425,12 +429,12 @@ async function videoPage(ctx, video, list, contact, projects) {
   const related = video.relatedProject && projects.find(item => item.id === video.relatedProject);
   const actions = [
     '<button class="button button-primary" type="button" data-share-link>Скопировать ссылку</button>',
-    `<a class="button button-outline action-link" data-accent="orange" href="mailto:${contact.email}?subject=${encodeURIComponent(`Видео: ${video.title}`)}">Обсудить видео ↗</a>`,
+    `<a class="button button-outline" href="mailto:${contact.email}?subject=${encodeURIComponent(`Видео: ${video.title}`)}">Обсудить видео ↗</a>`,
   ];
   if (video.src) actions.push(`<a class="button button-outline" href="${prefix}${video.src}" target="_blank" rel="noopener noreferrer">Открыть превью отдельно ↗</a>`);
   if (related) actions.push(`<a class="button button-outline" data-accent="blue" href="${prefix}projects/${related.id}/">Посмотреть сайт ${escapeHtml(related.name)} ↗</a>`);
   const others = list.filter(item => item !== video).map(item => `<li><a href="../${item.id}/"><span>${escapeHtml(item.type)} · ${escapeHtml(item.duration)}</span><strong>${escapeHtml(item.title)}</strong></a></li>`).join('');
-  const body = `<header class="site-header simple-header wrap">${brandLink(prefix, 'lime')}<a class="text-link" href="${prefix}#video">← Все видеоработы</a></header>
+  const body = `${siteHeader(prefix, { href: `${prefix}#video`, label: 'Все видеоработы' }, 'lime')}
 <main id="video-content" class="wrap">
 <div class="page-intro">${breadcrumbs(crumbs)}<p class="section-kicker">${escapeHtml(video.type)} · ${escapeHtml(video.duration)}</p><h1>${escapeHtml(video.title)}</h1><p>${escapeHtml(video.description)}</p></div>
 <div class="video-stage">${stage}</div>
@@ -471,7 +475,7 @@ async function videoHub(ctx, list, contact) {
     ],
   };
   const body = `<a class="skip-link" href="#hub-content">К содержимому</a>
-<header class="site-header simple-header wrap">${brandLink(prefix, 'lime')}<a class="text-link" href="${prefix}#video">← На главную</a></header>
+${siteHeader(prefix, { href: `${prefix}#video`, label: 'На главную' }, 'lime')}
 <main id="hub-content" class="wrap">
 <div class="page-intro">${breadcrumbs(crumbs)}<p class="section-kicker">Идеи в движении</p><h1>Видео, CGI и анимация</h1><p>Фильмы о брендах и местах, компьютерная графика, AI-видео и анимация логотипов. Полные фильмы — на <a class="action-link" href="${SOCIAL[1]}" target="_blank" rel="noopener noreferrer">YouTube-канале ↗</a></p></div>
 <ol class="hub-grid hub-grid-video">${cards.join('')}</ol>
@@ -492,11 +496,11 @@ function notFoundPage(ctx, contact) {
   const title = `Страница не найдена — ${BRAND_NAME}`;
   const headHtml = [
     '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<base href="${base}">`, '<meta name="robots" content="noindex">', '<meta name="theme-color" content="#0c1016">',
+    `<base href="${base}">`, '<meta name="robots" content="noindex">', '<meta name="theme-color" content="#0b0c0e">',
     `<title>${title}</title>`, '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
     '<link rel="stylesheet" href="styles.css">', '<script src="theme.js"></script>',
   ].join('\n');
-  const body = `<header class="site-header simple-header wrap">${brandLink('')}<a class="text-link" href="">← На главную</a></header>
+  const body = `${siteHeader('', { href: '', label: 'На главную' })}
 <main class="wrap"><div class="page-intro"><p class="section-kicker">Ошибка 404</p><h1>Страница не найдена</h1><p>Возможно, адрес изменился или в ссылке опечатка. Начните с главной или откройте нужный раздел.</p></div>
 <div class="case-actions"><a class="button button-primary" href="">На главную</a><a class="button button-outline" href="projects/">Все проекты</a><a class="button button-outline" href="video/">Видеоработы</a></div></main>
 ${footer('', contact, { label: 'Написать Корнею' })}`;

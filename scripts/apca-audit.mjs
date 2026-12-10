@@ -22,6 +22,7 @@ import { parseColor, sRGBtoY, APCAcontrast, effectiveSize, bronzeMin } from './a
 export const SPOT = [
   '[data-apca="spot"]',
   '.section-number',
+  '.index-num',
   '.brand-period',
   '.hero-period',
   '.project-sequence > span:first-child',
@@ -205,6 +206,8 @@ function boxOfPseudo(host, s) {
 function layerOf(node, pseudo) {
   const s = css(node, pseudo);
   if (pseudo && (s.content === 'none' || s.content === 'normal' || s.display === 'none')) return null;
+  // An in-flow pseudo-element (a status dot before a label) sits beside the text, not under it.
+  if (pseudo && !['absolute', 'fixed'].includes(s.position)) return null;
   const color = parseColor(s.backgroundColor) || [0, 0, 0, 0];
   const sources = s.backgroundImage === 'none' ? [] : splitTop(s.backgroundImage);
   const box = pseudo ? boxOfPseudo(node, s) : node.getBoundingClientRect();

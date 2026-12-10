@@ -41,12 +41,11 @@ export function mountProjectAssemblies(grid) {
     if (!state.ready) return;
     const { top, height } = state.link.getBoundingClientRect();
     const viewport = innerHeight;
-    // Start only once the whole preview is on screen (its bottom edge clear of the
-    // viewport bottom, centre no lower than 70%), then play over 75% of the viewport
-    // height of scrolling, so the assembly stays long and readable.
+    // The preview assembles while it enters: from its top edge crossing 96% of the viewport
+    // to its centre reaching 56%, so the finished composition is what stays on screen.
     const center = top + height / 2;
-    const startAt = Math.max(viewport * .35, Math.min(viewport * .7, viewport - height / 2 - 32));
-    const endAt = startAt - viewport * .75;
+    const startAt = viewport * .96 + height / 2;
+    const endAt = viewport * .56;
     const progress = reduceMotion.matches || state.link.matches(':focus-within')
       ? 1 : clamp((startAt - center) / (startAt - endAt));
     if (state.progress === progress) return;

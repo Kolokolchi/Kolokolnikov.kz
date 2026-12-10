@@ -22,6 +22,7 @@
 }
 .scroll-cat [data-cat-voice]:focus-visible { outline: none; }
 .scroll-cat [data-cat-voice]:focus-visible .scroll-cat__drawing { filter: drop-shadow(0 0 3px #a9d2ec); }
+.scroll-cat:is([data-ground="paper"], [data-ground="lime"], [data-ground="orange"]) [data-cat-voice]:focus-visible .scroll-cat__drawing { filter: drop-shadow(0 0 2px #0b0c0e) drop-shadow(0 0 5px #0b0c0e); }
 .scroll-cat__audio { display: none; }
 .scroll-cat__part { position: absolute; top: 0; left: 0; }
 .scroll-cat__orientation { position: absolute; left: 50%; top: 50%; transform-origin: center; }
@@ -56,6 +57,10 @@
 .scroll-cat__print svg { display: block; width: 100%; height: 100%; stroke-width: initial; }
 .scroll-cat__print[data-age="1"] { opacity: .19; }
 .scroll-cat__print[data-age="2"] { opacity: .1; }
+/* On the light colour blocks the prints are ink, not chalk. */
+.scroll-cat__print:is([data-ground="paper"], [data-ground="lime"], [data-ground="orange"]) { color: #0b0c0e; opacity: .42; }
+.scroll-cat__print:is([data-ground="paper"], [data-ground="lime"], [data-ground="orange"])[data-age="1"] { opacity: .27; }
+.scroll-cat__print:is([data-ground="paper"], [data-ground="lime"], [data-ground="orange"])[data-age="2"] { opacity: .14; }
 .scroll-cat__print.is-fading { opacity: 0; }
 body.menu-open .scroll-cat, body:has(dialog[open]) .scroll-cat { opacity: 0; }
 @keyframes scroll-cat-track-in { from { opacity: 0; } }
@@ -101,6 +106,7 @@ html.scroll-cat-carrying, html.scroll-cat-carrying * { cursor: grabbing !importa
   border-radius: 3px; background: #a9d2ec; box-shadow: 0 0 12px #a9d2ec99;
   animation: scroll-cat-landing 900ms ease-in-out infinite alternate;
 }
+.scroll-cat__landing:is([data-ground="paper"], [data-ground="lime"], [data-ground="orange"]) { border-radius: 0; background: #0b0c0e; box-shadow: 0 0 0 1px #f4f2ec; }
 .scroll-cat__landing[data-side] { display: block; }
 @keyframes scroll-cat-reglide {
   0% { transform: translate3d(0, 0, 0) rotate(var(--cat-tilt, 0deg)); }

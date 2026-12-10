@@ -12,13 +12,13 @@ const PRINT_ENTRANCE = 180;
 const PRINT_LIFETIME = 900;
 const hasTail = placement => placement.pose === 'paired' || (placement.pose === 'peek' && ['left', 'right'].includes(placement.side));
 // The perspective-rotated client preview has no straight screen-space edge.
-const ANCHOR_SELECTORS = '.project-image-link, .motion-stage, .expertise-list, .reel-button';
-const OBSTACLE_SELECTORS = 'h1, h2, h3, p, a, button, summary, .project-image-link, .motion-stage, .client-preview, .site-header, .site-footer';
+const ANCHOR_SELECTORS = '.project-image-link, .motion-stage, .expertise-list, .reel-button, .lab-stage, .pano, .client-preview';
+const OBSTACLE_SELECTORS = 'h1, h2, h3, p, a, button, summary, .project-image-link, .motion-stage, .client-preview, .lab-stage, .pano, .site-header, .site-footer';
 // The scruff: top of the head between the raised paws of the glide artwork (panel 6), as a share of its box.
 const SCRUFF = { x: (1077 - 985) / 182, y: (551 - 426) / 384 };
 // Anything with a visible box can be sat on: buttons, inputs, media, cards, panels.
 const BUTTON_SURFACES = 'button, [role="button"], input[type="button"], input[type="submit"], summary';
-const MEDIA_SURFACES = 'input, select, textarea, img, video, canvas, picture, iframe, .project-image-link, .motion-stage, .expertise-list, .reel-button, .client-preview, .lab-stage';
+const MEDIA_SURFACES = 'input, select, textarea, img, video, canvas, picture, iframe, .project-image-link, .motion-stage, .expertise-list, .reel-button, .client-preview, .lab-stage, .pano';
 const SLIP_DURATION = 300;
 const HIDDEN_PAUSE = 260;
 
@@ -29,6 +29,21 @@ function alphaOf(color) {
   if (slash) return slash[2] ? Number(slash[1]) / 100 : Number(slash[1]);
   const rgba = color.match(/^rgba\([^)]*,\s*([\d.]+)\)$/);
   return rgba ? Number(rgba[1]) : 1;
+}
+
+// The page is built from colour blocks: paw prints, the landing mark and the focus glow take the
+// tone of the block they are drawn over, so they stay visible on paper, lime and orange. The tone is
+// stored as data-ground: data-tone on the overlay itself would paint that block's background.
+function toneOf(element) {
+  return element?.closest('[data-tone]')?.dataset.tone || 'dark';
+}
+
+function toneAt(x, y) {
+  for (const element of document.elementsFromPoint(x, y)) {
+    if (element.closest('[data-scroll-cat], .site-header')) continue;
+    return toneOf(element);
+  }
+  return 'dark';
 }
 
 function weightedPick(items, weight = () => 1) {
@@ -279,6 +294,7 @@ export function initScrollCat() {
     const top = target.element.getBoundingClientRect().top;
     const length = Math.max(28, target.width * .9);
     landing.dataset.side = 'top';
+    landing.dataset.ground = toneOf(target.element.parentElement);
     Object.assign(landing.style, { width: `${length}px`, height: '3px', transform: `translate3d(${target.x - length / 2}px, ${top - 1.5}px, 0)` });
   }
 
@@ -565,7 +581,7 @@ export function initScrollCat() {
       const rect = anchor.getBoundingClientRect();
       if (rect.width < 35 || rect.height < 12 || rect.bottom < 0 || rect.top > viewportHeight) return;
       visibleAnchors++;
-      const media = anchor.matches('.project-image-link, .motion-stage, .client-preview');
+      const media = anchor.matches('.project-image-link, .motion-stage, .client-preview, .lab-stage, .pano');
       const label = `${anchor.closest('section')?.id || 'hero'}:${anchor.className.split(' ')[0] || 'section'}:${index}`;
       ['left', 'right', 'top', 'bottom'].forEach(side => {
         [.15, .29, .43, .57, .71, .85].map(value => value + (Math.random() - .5) * .08).forEach(fraction => {
@@ -628,6 +644,8 @@ export function initScrollCat() {
     root.dataset.side = placement.side;
     root.dataset.anchor = placement.anchor;
     root.dataset.pose = placement.pose;
+    // The cat shows outside its cover, over the block that holds the cover.
+    root.dataset.ground = placement.element ? toneOf(placement.element.parentElement) : toneAt(placement.x, placement.y);
     root.dataset.tail = String(hasTail(placement));
     if (renderArtwork) {
       appearances.push({ anchor: placement.anchor, side: placement.side, pose: placement.pose, fraction: placement.fraction });
@@ -804,6 +822,7 @@ export function initScrollCat() {
     const y = plannedPlacement.y + print.point.offsetY - print.point.height / 2;
     print.element.dataset.x = String(x + print.point.width / 2);
     print.element.dataset.y = String(y + print.point.height / 2);
+    print.element.dataset.ground = toneAt(x + print.point.width / 2, y + print.point.height / 2);
     print.element.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${print.point.angle}deg)`;
   }
 
