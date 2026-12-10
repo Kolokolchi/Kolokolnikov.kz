@@ -35,6 +35,8 @@ export const blisterHistory = [
 
 export const engineeringGallery = [
   { id: 'eng-pour-film', title: 'Станок заливки в работе', note: 'Blender Cycles: заливка пяти гнёзд, фрагмент ролика', video: true },
+  { id: 'eng-vfm', title: 'Вакуумно-формовочный станок 3000 × 1500', note: 'Fusion 360: лист ABS до 6 мм, 112 позиций и 76 развёрток под лазер и листогиб. Цифровой проект, станок не изготовлен' },
+  { id: 'eng-vfm-cycle', title: 'Станок 3000 × 1500: цикл формовки', note: 'Загрузка, нагрев и формовка: в каждом положении узлов модель проверена на пересечения' },
   { id: 'eng-v06-valve', title: 'V05 → V06: клапан заливки', note: 'Разрез: куда доходит масло до и после исправления' },
   { id: 'eng-v06-pour-cycle', title: 'Цикл заливки V06', note: 'Набор дозы 3,6 мл и выдача в гнездо матрицы' },
   { id: 'eng-v06-blister-cycle', title: 'Блистер V06: три состояния', note: 'Нагрев плёнки, формование, запайка' },
@@ -172,11 +174,12 @@ export const youtubeGroups = [
 // focus: which part of the picture stays in the card after cropping (CSS object-position).
 export const brands = [
   { id: 'b-rpk-board', size: 'wide', title: 'RPK', note: 'Ребрендинг рекламно-производственной компании' },
-  { id: 'b-detox-sculpted', size: 'tall', title: 'Ankor DETOX', note: 'Новые направления упаковки' },
+  { id: 'b-detox-sculpted', size: 'square', title: 'Ankor DETOX', note: 'Новые направления упаковки' },
   { id: 'b-harmony-noir', size: 'wide', title: 'Ankor Harmony', note: 'Упаковка «Ботанический нуар», 3D-рендер' },
   { id: 'b-vitality-slice', size: 'square', title: 'Ankor Vitality — «Яблочный срез»', note: 'Концепция упаковки растительной смеси: коробка и стик' },
   { id: 'b-killdez', size: 'wide', focus: '50% 14%', title: 'KILL DEZ — граффити', note: 'Направление айдентики: мерч и фургон, генеративный мокап' },
   { id: 'b-vitality', size: 'square', title: 'Ankor Vitality', note: 'Дойпак на казахском и русском' },
+  { id: 'b-jentelle', size: 'wide', title: 'Ankor JENTELLE', note: 'Коробка косметических карандашей с концентратом облепихи' },
   { id: 'b-gof', size: 'square', title: 'Great Orda Fest', note: 'Логотип автофестиваля' },
   { id: 'b-rmx', size: 'square', title: 'RMX Solutions', note: 'Знак «Точный стык»: три профиля буквы R' },
   { id: 'b-patrol', size: 'square', title: 'Patrol Control', note: 'Знак приложения для Nissan Patrol Y61', dark: true },
@@ -186,7 +189,7 @@ export const brands = [
   { id: 'b-vitality-atlas', size: 'square', title: 'Vitality — «Помологический атлас»', note: 'Гравюра и спокойная антиква' },
   { id: 'b-hyper-identity', size: 'wide', focus: '50% 30%', title: 'HYPER', note: 'Айдентика производства облепихового масла' },
   { id: 'b-detox-archive', size: 'square', title: 'DETOX — ботанический архив', note: 'Направление упаковки' },
-  { id: 'b-harmony-trio', size: 'tall', title: 'Harmony — три направления', note: 'Креатив и развёртка с ножом под блистер на 10 штук' },
+  { id: 'b-harmony-trio', size: 'square', title: 'Harmony — три направления', note: 'Креатив и развёртка с ножом под блистер на 10 штук' },
   { id: 'b-vitality-harvest', size: 'wide', title: 'Vitality — «Урожай»', note: 'Три варианта лица дойпака' },
   { id: 'b-travelhub', size: 'wide', title: 'TravelHUB', note: 'Знак сообщества автопутешествий' },
   { id: 'b-falcon', size: 'tall', title: 'FALCON', note: 'Коллекция мерча и продуктовые фильмы' },

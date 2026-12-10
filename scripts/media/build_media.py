@@ -356,5 +356,15 @@ EXTRA_JOBS += [
     dict(id="b-killdez", src=W + r"\Logo DEZ\Изображение ChatGPT 8 окт. 2026 г., 18_03_23-1.png"),
 ]
 
+# New works, 10 December 2026 (CONTENT-SOURCES.md, «Новые работы (10 декабря 2026)»).
+EXTRA_JOBS += [
+    # Vacuum forming machine VFM-3000x1500, Fusion 360 model v2 (D:\Anti-Gravity\Вакуумный пресс\output\v2\renders).
+    # The cycle sheet is composed by artifacts/captures/vfm-3000 from state_*_iso.png and hero_iso_back.png.
+    dict(id="eng-vfm", src=CAPTURES + r"\vfm-3000\vfm-hero.png", w=2000),
+    dict(id="eng-vfm-cycle", src=CAPTURES + r"\vfm-3000\vfm-cycle.png", w=2000),
+    # Ankor JENTELLE: front of the 102x73x24 box only; dieline and technical layers are not published.
+    dict(id="b-jentelle", src=r"D:\ANKOR DESIGN\JENTELLE\Развёртка 102x73x24\JENTELLE — лицевая сторона.png"),
+]
+
 if __name__ == "__main__":
     main()

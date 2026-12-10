@@ -2827,5 +2827,26 @@
   "w": 1448,
   "h": 1086,
   "file": "assets/work/b-killdez.webp"
+ },
+ "eng-vfm": {
+  "kind": "img",
+  "src": "D:\\Anti-Gravity\\Kolokolnikov.kz\\portfolio\\artifacts\\captures\\vfm-3000\\vfm-hero.png",
+  "w": 2000,
+  "h": 1250,
+  "file": "assets/work/eng-vfm.webp"
+ },
+ "eng-vfm-cycle": {
+  "kind": "img",
+  "src": "D:\\Anti-Gravity\\Kolokolnikov.kz\\portfolio\\artifacts\\captures\\vfm-3000\\vfm-cycle.png",
+  "w": 2000,
+  "h": 1253,
+  "file": "assets/work/eng-vfm-cycle.webp"
+ },
+ "b-jentelle": {
+  "kind": "img",
+  "src": "D:\\ANKOR DESIGN\\JENTELLE\\Развёртка 102x73x24\\JENTELLE — лицевая сторона.png",
+  "w": 1238,
+  "h": 885,
+  "file": "assets/work/b-jentelle.webp"
  }
 }
