@@ -1,3 +1,5 @@
+import { createVoice } from './voice.js';
+
 // Decorative motion is optional: the complete page remains readable without JS.
 // three.js (~600 KB) loads on demand, so reveals and the video preview never wait for it.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,16 +62,40 @@ if (clock) {
 
 const hero = document.querySelector('.hero');
 let heroScene = null;
+// A knock on the mark answers with metal: the blow, then the parts landing back in their seats.
+// Both sets are synthesised by scripts/build-hero-sounds.mjs; see assets/hero/SOURCE.txt.
+let heroKnock = null;
+let heroLatch = null;
+const heroSounds = (name, count) => Array.from({ length: count }, (_, index) =>
+  new URL(`./assets/hero/${name}-${index + 1}.wav`, import.meta.url).href);
 import('./hero-scene.js').then(({ createHeroScene }) => {
-  heroScene = createHeroScene(document.querySelector('[data-hero-scene]'), { hero });
+  heroScene = createHeroScene(document.querySelector('[data-hero-scene]'), {
+    hero,
+    onHit: () => heroKnock?.play(),
+    onLatch: () => heroLatch?.play(),
+  });
+  if (heroScene) {
+    heroKnock = createVoice(heroSounds('knock', 3), { volume: .5 });
+    heroLatch = createVoice(heroSounds('latch', 3), { volume: .42 });
+  } else hero.classList.add('scene-failed');
   syncHeroMotion();
-}).catch(() => { /* The static mark stays as the hero picture. */ });
+}).catch(() => {
+  // The static mark stays as the hero picture.
+  hero.classList.add('scene-failed');
+});
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
+  heroKnock?.destroy();
+  heroLatch?.destroy();
+});
 const heroMotionToggle = document.querySelector('[data-hero-motion-toggle]');
 let heroMotionUserPaused = false;
 let heroVisible = true;
 function syncHeroMotion() {
-  hero.classList.toggle('motion-paused', heroMotionUserPaused || reducedMotion.matches);
-  heroScene?.setPaused(heroMotionUserPaused || reducedMotion.matches || !heroVisible || document.hidden);
+  // Paused by choice, the mark comes to rest as a finished object; off screen it only waits.
+  const still = heroMotionUserPaused || reducedMotion.matches;
+  hero.classList.toggle('motion-paused', still);
+  heroScene?.setPaused(still || !heroVisible || document.hidden, { settle: still });
   if (!heroMotionToggle) return;
   const label = heroMotionUserPaused ? 'Продолжить анимацию' : 'Приостановить анимацию';
   heroMotionToggle.hidden = reducedMotion.matches || !heroScene;

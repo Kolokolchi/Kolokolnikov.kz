@@ -144,7 +144,7 @@ Because the global `h2` is poster-sized, compact contexts set their own size (`.
 
 One wrapper (`.wrap`, 1760px max, fluid gutter). Sections open with `.sec-head`: a hairline, a mono row (`03 / Title` left, tools right), then the poster heading and a short lead in a narrow right column. Breakpoints: 1100px, 760px, 480px. The header is 68px, hides on scroll down and returns on scroll up.
 
-The hero is a single screen: three heading lines, the WebGL KK sculpture, one line of description, the reel button and a mono footer row. On narrow or portrait screens the sculpture is fitted into the band between the header and the heading (`src/hero-scene.js`).
+The hero is a single screen: three heading lines, the WebGL KK mark, one line of description, the reel button and a mono footer row. The mark takes the largest free area beside or above the heading and never covers text (`src/hero-scene.js`).
 
 ## Shapes and depth
 
@@ -163,7 +163,12 @@ Radius is 2px everywhere. Depth comes from overlap and scale, not from shadows: 
 - **Showcase viewer** (`showcase.css`): 72px header, mono segmented controls, accent-filled active device, square dialogs.
 - **Link previews** (`scripts/build-og.mjs` → `public/assets/og/`): 1200×630 cards that load the site's own `styles.css`, so they share its fonts and tokens. Home: the name as a heavy and a light line between two mono bars. Case: brand sign and tags in the top bar, type tag, the name fitted to the column, the summary, and the screenshot flush to the right and bottom edges. Re-run `npm run build:og` after a change of fonts or tokens; the cards are committed.
 
-**Hero sculpture.** One volumetric mark from the four brand contours; gentle layer movement, damped pointer response, restrained scroll reframing. The SVG fallback stays until the first successful WebGL draw and returns on context loss.
+**Hero mark** (`src/hero-scene.js`, built by `npm run build:hero`). The four brand contours as a poster object, and the heading acted out. *Идея*: the contours are drawn as chalk lines, with the control points of their curves in the accent. *Форма*: the drawing lifts into a wireframe and a cutting plane fills it in. *Движение*: the mark sways, follows the cursor, the blade strikes now and then, and every 13 s a band of drawing travels across it and leaves the next accent behind (blue → lime → orange).
+- Colour is flat, straight from the tokens: faces are chalk and the accent, walls are three darker steps of the same colour chosen by their direction, a cut shows the bright accent. No reflections, no shadows, no gradients, hard edges.
+- The leg and the blade of the second K share one edge (`JOINT_HEEL`, `JOINT_TOE`): the brand paths draw that edge twice, a unit apart, which shows as a slit in a solid. Keep both contours on the same two points; the two joint walls are drawn only while the parts are apart.
+- It can be handled: the cursor turns into a hand over it, a drag turns it (it swings back like a damped pendulum, a flick takes it over the top), a click or a tap knocks the parts out of their seats and they land back. A knock plays `assets/hero/knock-*.wav`, the landing `latch-*.wav` (synthesised by `npm run build:sounds`, played through `voice.js`). Nothing sounds without a press.
+- It is fitted, not placed: the largest size at which no point of the silhouette touches a heading line, the description, the buttons or the label rows (`fit()`), on a phone as on a wide screen. The title is never under the mark at rest.
+- «Анимация» and reduced motion show the finished mark at rest (`setPaused(true, { settle: true })`); off screen it only waits. The SVG picture shows only without scripts, or when WebGL fails or its context is lost (`.scene-failed`).
 
 **Roaming cat.** The exact black cat with white outlines from the six-panel reference (`public/assets/cat/reference.jpg`, isolated in `public/cat-drawings.js`); do not redraw it. It peeks from behind real elements (`.project-image-link`, `.motion-stage`, `.expertise-list`, `.reel-button`, `.lab-stage`, `.pano`, `.client-preview`), lounges on top edges, occasionally glides down an empty side corridor, can be carried by the scruff and dropped onto a surface, and meows when clicked. Scrolling hides it; up to three paw prints lead to the next spot before it appears. Text and controls stay clear; with no safe spot it stays hidden. Paw prints, the landing mark and the focus glow follow the tone under them through `data-ground`: chalk-blue on carbon, ink on paper, lime and orange. Reduced motion shows a static cat and no prints.
 
