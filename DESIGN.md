@@ -161,6 +161,7 @@ Radius is 2px everywhere. Depth comes from overlap and scale, not from shadows: 
 - **Decks**: cards dealt from a stack while the shelf rises into view; complete once its centre reaches mid-screen.
 - **Inner pages** (`scripts/build-seo.mjs` templates, `brand.html`, `demos/`, `project.html`, `video.html`): sticky `.simple-header` with the mark and one back link, `.page-intro` with a poster `h1`, hairline metadata, square media.
 - **Showcase viewer** (`showcase.css`): 72px header, mono segmented controls, accent-filled active device, square dialogs.
+- **Link previews** (`scripts/build-og.mjs` → `public/assets/og/`): 1200×630 cards that load the site's own `styles.css`, so they share its fonts and tokens. Home: the name as a heavy and a light line between two mono bars. Case: brand sign and tags in the top bar, type tag, the name fitted to the column, the summary, and the screenshot flush to the right and bottom edges. Re-run `npm run build:og` after a change of fonts or tokens; the cards are committed.
 
 **Hero sculpture.** One volumetric mark from the four brand contours; gentle layer movement, damped pointer response, restrained scroll reframing. The SVG fallback stays until the first successful WebGL draw and returns on context loss.
 
